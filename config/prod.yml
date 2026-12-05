@@ -1,0 +1,16 @@
+agent:
+  api-key: 00000000-0000-0000-0000-000000000000
+  enable-print: true
+#  spool-directory: C:\temp\
+
+server:
+  url: https://my.goowee.app:8080
+#  polling-frequency-sec: 2
+#  on-error-wait-sec: 30
+#  use-threads: false
+
+nice-label:
+  work-directory: /Volumes/Drawings
+  labels-directory: C:\tmp\Drawings\
+#  trigger-filename: nice-label-print.trigger
+#  wait-printing-sec: 2

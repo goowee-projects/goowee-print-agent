@@ -1,0 +1,70 @@
+= Goowee Print Agent
+:lang: en
+:source-highlighter: coderay
+:compat-mode!:
+:icons: font
+:toc: left
+:version-label: Version
+:toc-title: Table of Contents
+
+// Please install the "AsciiDoc" IntelliJ plugin
+// How to format text: https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/
+
+
+== Description
+This program handles file printing on behalf of the _Goowee Printing_ print module. It polls a server to check for print jobs and, when jobs are available, prints them and clears the queue.
+
+== Prerequisites
+Before you begin, make sure you have:
+
+. The `{application-name}.zip` installation package
+. The URL of the application to connect to
+. An authentication token (API-Key)
+
+== Installation
+. https://adoptium.net/en-GB/temurin/releases?version=21&os=any&arch=any[Download and install Java 21 or later, window=_blank]
+. Extract `{application-name}.zip` to the desired location, for example `C:\`
+
+== Configuration
+Customize the following files by removing the `.example` suffix.
+
+.config.yml
+[source,yml]
+----
+include::../../../config/application.yml[]
+----
+<1> Authentication token
+<2> Whether to send print jobs to the printer (default: `true`)
+<3> Whether to delete the print file (default: `true`)
+<4> Directory used to store print files (by default, the temporary directory configured by the operating system is used)
+<5> URL of the application that provides the `goowee-printing` module
+<6> Polling interval, in seconds, for checking print queues (default: `2`)
+<7> Delay, in seconds, after a server connection failure or a general error (default: `30`)
+<8> Whether to enable threads (prints in parallel when multiple printers are available; default: `false`)
+<9> Directory accessible to the agent where the CSV file containing NICE LABEL print data and the trigger file are uploaded
+<10> Directory accessible to NICE LABEL Automation Manager where label files (`.nlbl`) are uploaded
+<11> NICE LABEL trigger filename (default: `nice-label-print.trigger`)
+<12> Delay before starting another NICE LABEL print job (default: `2`)
+
+== Running the application
+Verify the installation by running the following command:
+
+.Windows
+[subs="attributes"]
+----
+cmd /C "set JAVA_OPTS="-Dspring.config.location=C:/path/to/config.yml" && C:/path/to/bin/{application-name}.bat"
+----
+
+.Unix
+[subs="attributes"]
+----
+JAVA_OPTS="-Dspring.config.location=/path/to/config.yml" /path/to/bin/{application-name}
+----
+
+=== Windows service
+To install `{application-name}` as a Windows service, update the installation paths in the following files and remove the `.example` suffix:
+
+. `bin\service.bat`
+. `install\install.bat`
+
+Then run `install.bat`.

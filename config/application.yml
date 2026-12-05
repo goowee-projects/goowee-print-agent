@@ -1,0 +1,19 @@
+agent:
+  api-key: AB28C98D-3367-4E86-9A8E-28723DC19E2A #<1>
+  enable-print: true #<2>
+#  enable-delete: true #<3>
+#  spool-directory: C:\temp\ #<4>
+
+server:
+#  url: http://172.28.3.106:8080 #<5>
+  url: https://localhost:9443/apptest/ #<5>
+  force-valid-ssl-certificate: false
+#  polling-frequency-sec: 2 #<6>
+  on-error-wait-sec: 5 #<7>
+#  use-threads: false #<8>
+
+nice-label:
+  work-directory: /Volumes/Drawings #<9>
+  labels-directory: C:\tmp\Drawings\ #<10>
+#  trigger-filename: nice-label-print.trigger #<11>
+#  wait-printing-sec: 2 #<12>

@@ -1,0 +1,58 @@
+server:
+  port: 0
+  tomcat:
+    basedir: ${spring.application.name}/tomcat
+  servlet:
+    session:
+      persistent: true
+      store-dir: ${spring.application.name}
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+
+spring:
+  application:
+    name: ${SPRING_APPLICATION_NAME:printagent}
+  main:
+    banner-mode: log
+  profiles:
+    active: prod
+  groovy:
+    template:
+      check-template-location: false
+
+javamelody:
+  init-parameters:
+    log: true
+    storage-directory: ${user.dir}/${spring.application.name}/java-melody
+
+management:
+  endpoint:
+    restart:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: restart
+
+springdoc:
+  api-docs:
+    path: /api-docs
+
+logging:
+  file:
+    name: ${spring.application.name}/logs/${spring.application.name}.log
+  logback:
+    rollingpolicy:
+      file-name-pattern: ${spring.application.name}/logs/archive/${spring.application.name}.%d{yyyy-MM-dd}.%i.log.zip
+      clean-history-on-start: true
+      max-history: 10
+      max-file-size: 10MB
+      total-size-cap: 100GB
+  pattern:
+    console: '%d{HH:mm:ss.SSS} %clr(%-5level) [%thread] %-40.40logger{36} : %clr(%msg%n)'
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %-40.40logger{36} : %msg%n'
+  level:
+    root: ERROR
+    org.springframework: INFO
+    printagent: DEBUG
