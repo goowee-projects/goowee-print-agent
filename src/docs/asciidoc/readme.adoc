@@ -23,10 +23,10 @@ Before you begin, make sure you have:
 
 == Installation
 . https://adoptium.net/en-GB/temurin/releases?version=21&os=any&arch=any[Download and install Java 21 or later, window=_blank]
-. Extract `{application-name}.zip` to the desired location, for example `C:\`
+. Extract `{application-name}.zip` to the desired location. Keep the installation directory at its final path before installing the service.
 
 == Configuration
-Customize the following files by removing the `.example` suffix.
+Create `config.yml` by copying `config.yml.example`, then configure the connection settings.
 
 .config.yml
 [source,yml]
@@ -50,21 +50,47 @@ include::../../../config/application.yml[]
 Verify the installation by running the following command:
 
 .Windows
-[subs="attributes"]
 ----
-cmd /C "set JAVA_OPTS="-Dspring.config.location=C:/path/to/config.yml" && C:/path/to/bin/{application-name}.bat"
+set "JAVA_OPTS=-Dspring.config.location=C:\path\to\config.yml"
+"C:\path\to\bin\run.bat"
 ----
 
 .Unix
-[subs="attributes"]
 ----
-JAVA_OPTS="-Dspring.config.location=/path/to/config.yml" /path/to/bin/{application-name}
+JAVA_OPTS="-Dspring.config.location=/path/to/config.yml" /path/to/bin/run
 ----
 
-=== Windows service
-To install `{application-name}` as a Windows service, update the installation paths in the following files and remove the `.example` suffix:
+== Service installation
 
-. `bin\service.bat`
-. `install\install.bat`
+=== Windows
+1. Extract the package to its final installation directory and create `config.yml` from `config.yml.example`.
+2. Open a Command Prompt as Administrator, then install and start the service:
+[source,batch]
+----
+install\windows\install.bat
+----
 
-Then run `install.bat`.
+The installer detects the package directory automatically. To stop or start the service, use the Windows Services application or `net stop goowee-print-agent` / `net start goowee-print-agent`. To remove it, run `install\windows\uninstall.bat` as Administrator. The application files and configuration are left in place.
+
+=== Linux Systemd
+On a Linux host using systemd, extract the package to its installation directory and create `config.yml` from `config.yml.example`. From the extracted package directory, install and start the service as root:
+[source,shell]
+----
+sudo ./install/linux/install.sh
+----
+
+The installer fills in the application directory in `bin/goowee-print-agent.service`, copies the configured unit into `/etc/systemd/system`, runs the application as the `goowee-print-agent` system user, and enables it at boot. The service uses the `lp` group for printer access. Check or control it with:
+[source,shell]
+----
+sudo systemctl status goowee-print-agent.service
+sudo systemctl stop goowee-print-agent.service
+sudo systemctl start goowee-print-agent.service
+----
+
+To remove the service, run:
+[source,shell]
+----
+sudo ./install/linux/uninstall.sh
+----
+
+Uninstalling the service leaves the application files, configuration, service data, and service account in place.

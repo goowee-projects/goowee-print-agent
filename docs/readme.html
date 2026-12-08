@@ -539,9 +539,11 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#_prerequisites">Prerequisites</a></li>
 <li><a href="#_installation">Installation</a></li>
 <li><a href="#_configuration">Configuration</a></li>
-<li><a href="#_running_the_application">Running the application</a>
+<li><a href="#_running_the_application">Running the application</a></li>
+<li><a href="#_service_installation">Service installation</a>
 <ul class="sectlevel2">
-<li><a href="#_windows_service">Windows service</a></li>
+<li><a href="#_windows">Windows</a></li>
+<li><a href="#_linux_systemd">Linux Systemd</a></li>
 </ul>
 </li>
 </ul>
@@ -586,7 +588,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <p><a href="https://adoptium.net/en-GB/temurin/releases?version=21&amp;os=any&amp;arch=any" target="_blank" rel="noopener">Download and install Java 21 or later</a></p>
 </li>
 <li>
-<p>Extract <code>goowee-print-agent.zip</code> to the desired location, for example <code>C:\</code></p>
+<p>Extract <code>goowee-print-agent.zip</code> to the desired location. Keep the installation directory at its final path before installing the service.</p>
 </li>
 </ol>
 </div>
@@ -596,7 +598,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h2 id="_configuration">Configuration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Customize the following files by removing the <code>.example</code> suffix.</p>
+<p>Create <code>config.yml</code> by copying <code>config.yml.example</code>, then configure the connection settings.</p>
 </div>
 <div class="listingblock">
 <div class="title">config.yml</div>
@@ -685,32 +687,72 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <div class="listingblock">
 <div class="title">Windows</div>
 <div class="content">
-<pre>cmd /C "set JAVA_OPTS="-Dspring.config.location=C:/path/to/config.yml" && C:/path/to/bin/goowee-print-agent.bat"</pre>
+<pre>set "JAVA_OPTS=-Dspring.config.location=C:\path\to\config.yml"
+"C:\path\to\bin\run.bat"</pre>
 </div>
 </div>
 <div class="listingblock">
 <div class="title">Unix</div>
 <div class="content">
-<pre>JAVA_OPTS="-Dspring.config.location=/path/to/config.yml" /path/to/bin/goowee-print-agent</pre>
+<pre>JAVA_OPTS="-Dspring.config.location=/path/to/config.yml" /path/to/bin/run</pre>
 </div>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_service_installation">Service installation</h2>
+<div class="sectionbody">
 <div class="sect2">
-<h3 id="_windows_service">Windows service</h3>
-<div class="paragraph">
-<p>To install <code>goowee-print-agent</code> as a Windows service, update the installation paths in the following files and remove the <code>.example</code> suffix:</p>
-</div>
+<h3 id="_windows">Windows</h3>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><code>bin\service.bat</code></p>
+<p>Extract the package to its final installation directory and create <code>config.yml</code> from <code>config.yml.example</code>.</p>
 </li>
 <li>
-<p><code>install\install.bat</code></p>
+<p>Open a Command Prompt as Administrator, then install and start the service:</p>
 </li>
 </ol>
 </div>
+<div class="listingblock">
+<div class="content">
+<pre>install\windows\install.bat</pre>
+</div>
+</div>
 <div class="paragraph">
-<p>Then run <code>install.bat</code>.</p>
+<p>The installer detects the package directory automatically. To stop or start the service, use the Windows Services application or <code>net stop goowee-print-agent</code> / <code>net start goowee-print-agent</code>. To remove it, run <code>install\windows\uninstall.bat</code> as Administrator. The application files and configuration are left in place.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_linux_systemd">Linux Systemd</h3>
+<div class="paragraph">
+<p>On a Linux host using systemd, extract the package to its installation directory and create <code>config.yml</code> from <code>config.yml.example</code>. From the extracted package directory, install and start the service as root:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="shell">sudo ./install/linux/install.sh</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The installer fills in the application directory in <code>bin/goowee-print-agent.service</code>, copies the configured unit into <code>/etc/systemd/system</code>, runs the application as the <code>goowee-print-agent</code> system user, and enables it at boot. The service uses the <code>lp</code> group for printer access. Check or control it with:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="shell">sudo systemctl status goowee-print-agent.service
+sudo systemctl stop goowee-print-agent.service
+sudo systemctl start goowee-print-agent.service</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To remove the service, run:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="shell">sudo ./install/linux/uninstall.sh</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Uninstalling the service leaves the application files, configuration, service data, and service account in place.</p>
 </div>
 </div>
 </div>
@@ -719,7 +761,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <div id="footer">
 <div id="footer-text">
 Version 1.0<br>
-Last updated 2026-12-03 12:55:51 +0100
+Last updated 2026-12-08 15:20:24 +0100
 </div>
 </div>
 </body>

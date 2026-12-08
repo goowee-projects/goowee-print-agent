@@ -1,0 +1,19 @@
+[Unit]
+Description=Goowee Print Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=goowee-print-agent
+Group=goowee-print-agent
+SupplementaryGroups=lp
+WorkingDirectory=/var/lib/goowee-print-agent
+StateDirectory=goowee-print-agent
+Environment="SPRING_CONFIG_LOCATION=@APP_DIR@/config.yml"
+ExecStart="@APP_DIR@/bin/run"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -175,8 +175,7 @@ distributions {
                 expand versionInfo + [env: env.toUpperCase()]
                 into "."
             }
-            from("deploy/service.bat") {
-                rename("service.bat", "service.bat.example")
+            from("deploy/windows/goowee-print-agent.bat") {
                 into "bin"
             }
             from("docs") {
@@ -185,8 +184,26 @@ distributions {
             from("windows") {
                 into "windows"
             }
-            from("deploy/install") {
-                into "install"
+            from("deploy/windows/install") {
+                into "install/windows"
+            }
+            from("deploy/linux/install.sh") {
+                into "install/linux"
+                filePermissions {
+                    unix("rwxr-xr-x")
+                }
+            }
+            from("deploy/linux/uninstall.sh") {
+                into "install/linux"
+                filePermissions {
+                    unix("rwxr-xr-x")
+                }
+            }
+            from("deploy/linux/goowee-print-agent.service") {
+                into "bin"
+                filePermissions {
+                    unix("rw-r--r--")
+                }
             }
         }
     }
